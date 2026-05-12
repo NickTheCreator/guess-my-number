@@ -1,69 +1,76 @@
 "use strict";
-
-// console.log(document.querySelector(".message").textContent);
-
-// document.querySelector(".message").textContent = `Correct Number`;
-
-// document.querySelector(".score").textContent;
-// document.querySelector(".highscore").textContent;
-
-// // Para conseguir manipular valores que vem dos inputs se usa '.value'
-// document.querySelector(".guess ").value;
-// console.log(document.querySelector(".guess").value);
-
 /************************/
 /* Start of the progect */
 /************************/
 
+// Declaring the variables
+let dice = Math.trunc(Math.random() * 20) + 1;
 let scoreNumber = 20;
-let highscoreNumber;
+let highscoreNumber = 0;
 
-// Generating the secret number
-let dice;
-dice = Math.trunc(Math.random() * 20) + 1;
-console.log(`You rolled a ${dice}`);
+// Creating function helpers
+const displayMessage = function (message) {
+	document.querySelector(".message").textContent = message;
+};
 
+const displayScore = function (message) {
+	document.querySelector(".score").textContent = message;
+};
+
+// Updating the score based if the player already lost or not
+const updateScore = function (message) {
+	if (scoreNumber > 1) {
+		displayScore(--scoreNumber);
+		document.querySelector(".message").textContent = message;
+	} else {
+		displayScore("0");
+		displayMessage("You lost!");
+	}
+};
 
 // Checking if the number is bigger or smaller
 const checkNumber = function (numberToCheck, number) {
 	if (numberToCheck > number) {
-		if(scoreNumber>0){
-		document.querySelector(".message").textContent = `Too High!`;
-		document.querySelector('.score').textContent = scoreNumber--;
-		}else{
-			document.querySelector('.score').textContent='0';
-			document.querySelector('.message').textContent = 'You lost!';
-		}
+		updateScore("Too High!");
 	} else if (numberToCheck < number) {
-		if(scoreNumber>0){
-		document.querySelector(".message").textContent = `Too Low!`;
-		document.querySelector('.score').textContent=scoreNumber--
-	}else{
-			document.querySelector('.score').textContent='0';
-			document.querySelector('.message').textContent = 'You lost!';
-		}
+		updateScore("Too low!");
 	}
 };
+
 // document.querySelector(".check").addEventListener("click", () => console.log(document.querySelector(".guess").value));
 document.querySelector(".check").addEventListener("click", () => {
 	const guess = Number(document.querySelector(".guess").value);
 	if (!guess) {
-		document.querySelector(".message").textContent = `No number!`;
+		displayMessage(`No number!`);
 		console.log(`Invalid number, pls insert a number`);
-	} else if (checkNumber(guess, dice)) {
 	} else if (guess === dice) {
-		document.querySelector(".message").textContent = `Correct Number`;
-		document.querySelector('body').style.backgroundColor='#60b347';
-		document.querySelector('.number').style.width='30rem';
-		document.querySelector('.number').textContent=dice;
+		displayMessage(`Correct Number`);
 
-		//FIXME review the logic behind the highscore number
-		document.querySelector('.highscore').textContent=scoreNumber+1;
-		console.log(guess, dice);
+		document.querySelector("body").style.backgroundColor = "#60b347";
+		document.querySelector(".number").style.width = "30rem";
+		document.querySelector(".number").textContent = dice;
+
+		if (scoreNumber > highscoreNumber) {
+			highscoreNumber = scoreNumber;
+
+			document.querySelector(".highscore").textContent = highscoreNumber;
+			console.log(guess, dice);
+		}
+	} else {
+		checkNumber(guess, dice);
 	}
 });
 
+//TODO: Add the logic behind the again buttom (addEventListener(click,()=>{}, reset color of body, ocult the guess number score=20))
+document.querySelector(".again").addEventListener("click", () => {
+	scoreNumber = 20;
+	dice = Math.trunc(Math.random() * 20) + 1;
 
+	document.querySelector("body").style.backgroundColor = "#222";
+	document.querySelector(".number").style.width = "15rem";
+	document.querySelector(".number").textContent = "?";
+	document.querySelector(".guess").value = "";
 
-
-//TODO Add the logic behind the again buttom (addEventListener(click,()=>{}, reset color of body, ocult the guess number score=20))
+	displayMessage(`Start guessing...`);
+	displayScore(scoreNumber);
+});
