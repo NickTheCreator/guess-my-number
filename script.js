@@ -28,7 +28,7 @@ const updateScore = function (message) {
 	}
 };
 
-// Checking if the number is bigger or smaller
+// Checking if the guess is bigger or smaller than the actual number
 const checkNumber = function (numberToCheck, number) {
 	if (numberToCheck > number) {
 		updateScore("Too High!");
@@ -37,12 +37,12 @@ const checkNumber = function (numberToCheck, number) {
 	}
 };
 
-// document.querySelector(".check").addEventListener("click", () => console.log(document.querySelector(".guess").value));
+// Event listener for the check button
 document.querySelector(".check").addEventListener("click", () => {
 	const guess = Number(document.querySelector(".guess").value);
-	if (!guess) {
+	if (!guess || guess > 20) {
 		displayMessage(`No number!`);
-		console.log(`Invalid number, pls insert a number`);
+		alert(`Invalid number, pls insert a number between 1 and 20`);
 	} else if (guess === dice) {
 		displayMessage(`Correct Number`);
 
@@ -54,14 +54,13 @@ document.querySelector(".check").addEventListener("click", () => {
 			highscoreNumber = scoreNumber;
 
 			document.querySelector(".highscore").textContent = highscoreNumber;
-			console.log(guess, dice);
 		}
 	} else {
 		checkNumber(guess, dice);
 	}
 });
 
-//TODO: Add the logic behind the again buttom (addEventListener(click,()=>{}, reset color of body, ocult the guess number score=20))
+// Event listener for the again button
 document.querySelector(".again").addEventListener("click", () => {
 	scoreNumber = 20;
 	dice = Math.trunc(Math.random() * 20) + 1;
