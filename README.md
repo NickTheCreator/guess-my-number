@@ -17,7 +17,7 @@ This project was built to practice **JavaScript DOM manipulation, event handling
 1. The game generates a random number between 1 and 20
 2. You enter your guess in the input field and click "Check!"
 3. The game tells you if your guess is too high, too low, or correct
-4. Your score decreases by 1 with each wrong guess (starting from 20)
+4. Your score decreases by 1 with **each** wrong guess (starting from 20)
 5. Try to beat your high score before the game is lost!
 
 ---
